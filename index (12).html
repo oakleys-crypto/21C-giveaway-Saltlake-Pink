@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>21Captains – Salt Lake Pink Giveaway</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --black: #0A0A0A;
+    --teal: #009B8D;
+    --teal-light: #00C4B3;
+    --pink: #F2A0B8;
+    --pink-light: #FAD0E0;
+    --pink-dark: #C4607E;
+    --white: #FFFFFF;
+    --off-white: #F4F2EE;
+    --muted: #888880;
+    --border: rgba(255,255,255,0.12);
+  }
+
+  html, body {
+    height: 100%;
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior: none;
+  }
+
+  .screen {
+    display: none;
+    min-height: 100vh;
+    flex-direction: column;
+    align-items: center;
+    padding: 0 24px 48px;
+  }
+  .screen.active { display: flex; }
+
+  /* ── TOP BAR ── */
+  .topbar {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 28px 0 0;
+  }
+  .logo-text {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    color: var(--white);
+    cursor: default;
+    user-select: none;
+  }
+  .logo-text span { color: var(--pink); }
+
+  /* ── WELCOME SCREEN ── */
+  .hero {
+    width: 100%;
+    max-width: 420px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 24px;
+  }
+
+  .event-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 20px;
+  }
+
+  .hero-headline {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 14vw, 76px);
+    line-height: 0.92;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+  .hero-headline .pink { color: var(--pink); }
+
+  .hero-sub {
+    font-size: 15px;
+    color: var(--muted);
+    line-height: 1.6;
+    margin-bottom: 36px;
+    max-width: 300px;
+  }
+
+  .product-badge {
+    background: linear-gradient(135deg, #2a0a14 0%, #1a0a20 100%);
+    border: 1px solid var(--pink-dark);
+    border-radius: 16px;
+    padding: 20px;
+    margin-bottom: 40px;
+    position: relative;
+    overflow: hidden;
+  }
+  .product-badge::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 120px; height: 120px;
+    background: radial-gradient(circle, rgba(242,160,184,0.15) 0%, transparent 70%);
+  }
+  .product-badge-label {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--pink);
+    margin-bottom: 6px;
+  }
+  .product-badge-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    letter-spacing: 1px;
+    color: var(--white);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+  .product-badge-desc {
+    font-size: 12px;
+    color: rgba(255,255,255,0.45);
+  }
+  .product-dot {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: var(--pink);
+    opacity: 0.9;
+  }
+
+  /* ── BUTTONS ── */
+  .btn-primary {
+    width: 100%;
+    max-width: 420px;
+    padding: 18px;
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    border-radius: 12px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 22px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: background 0.15s, transform 0.1s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-primary:active { background: var(--teal-light); transform: scale(0.985); }
+
+  .btn-ghost {
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--muted);
+    border-radius: 10px;
+    padding: 14px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    width: 100%;
+    max-width: 420px;
+    margin-top: 12px;
+    transition: border-color 0.15s, color 0.15s;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-ghost:active { border-color: var(--teal); color: var(--white); }
+
+  /* ── FORM SCREEN ── */
+  .form-wrap {
+    width: 100%;
+    max-width: 420px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    padding-top: 32px;
+  }
+  .form-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 42px;
+    line-height: 1;
+    margin-bottom: 8px;
+    color: var(--pink);
+  }
+  .form-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 36px;
+    line-height: 1.5;
+  }
+
+  .field {
+    margin-bottom: 20px;
+  }
+  .field label {
+    display: block;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 8px;
+  }
+  .field input {
+    width: 100%;
+    padding: 16px 18px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    outline: none;
+    transition: border-color 0.15s;
+    -webkit-appearance: none;
+  }
+  .field input::placeholder { color: rgba(255,255,255,0.2); }
+  .field input:focus { border-color: var(--teal); }
+
+  .terms {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+    line-height: 1.5;
+    margin-bottom: 28px;
+  }
+
+  .error-msg {
+    background: rgba(220, 80, 80, 0.12);
+    border: 1px solid rgba(220, 80, 80, 0.3);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 13px;
+    color: #F09595;
+    margin-bottom: 20px;
+    display: none;
+  }
+  .error-msg.show { display: block; }
+
+  /* ── TICKET SCREEN ── */
+  .ticket-wrap {
+    width: 100%;
+    max-width: 420px;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 32px;
+  }
+
+  .ticket-label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--teal-light);
+    margin-bottom: 16px;
+  }
+
+  .ticket-card {
+    width: 100%;
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(242,160,184,0.3);
+    border-radius: 20px;
+    padding: 36px 24px;
+    text-align: center;
+    margin-bottom: 32px;
+    position: relative;
+    overflow: hidden;
+  }
+  .ticket-card::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(242,160,184,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .ticket-name {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+  .ticket-number {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(80px, 22vw, 120px);
+    line-height: 1;
+    color: var(--pink);
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+  }
+  .ticket-divider {
+    width: 40px;
+    height: 1px;
+    background: var(--border);
+    margin: 16px auto;
+  }
+  .ticket-event {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.25);
+  }
+
+  .instruction-box {
+    width: 100%;
+    background: rgba(0,196,179,0.06);
+    border: 1px solid rgba(0,196,179,0.2);
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 32px;
+  }
+  .instruction-step {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+  .instruction-step:last-child { margin-bottom: 0; }
+  .step-num {
+    width: 26px;
+    height: 26px;
+    min-width: 26px;
+    border-radius: 50%;
+    background: var(--teal);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .step-text {
+    font-size: 14px;
+    color: rgba(255,255,255,0.7);
+    line-height: 1.45;
+    padding-top: 3px;
+  }
+  .step-text strong { color: var(--white); }
+
+  /* ── ADMIN SCREEN ── */
+  .admin-wrap {
+    width: 100%;
+    max-width: 560px;
+    flex: 1;
+    padding-top: 24px;
+  }
+  .admin-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    margin-bottom: 4px;
+  }
+  .admin-sub {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 24px;
+  }
+  .stat-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+  }
+  .stat-label {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .stat-value {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 36px;
+    color: var(--white);
+    line-height: 1;
+  }
+
+  .admin-table-wrap {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .admin-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  .admin-table th {
+    text-align: left;
+    padding: 12px 14px;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--muted);
+    border-bottom: 1px solid var(--border);
+    background: rgba(255,255,255,0.03);
+  }
+  .admin-table td {
+    padding: 11px 14px;
+    color: rgba(255,255,255,0.8);
+    border-bottom: 1px solid rgba(255,255,255,0.04);
+    vertical-align: middle;
+  }
+  .admin-table tr:last-child td { border-bottom: none; }
+  .ticket-pill {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    color: var(--pink);
+    letter-spacing: 1px;
+  }
+  .empty-state {
+    padding: 32px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .admin-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .btn-export {
+    flex: 1;
+    min-width: 140px;
+    padding: 14px;
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 1.5px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .btn-danger {
+    flex: 1;
+    min-width: 140px;
+    padding: 14px;
+    background: none;
+    color: #F09595;
+    border: 1px solid rgba(240,149,149,0.25);
+    border-radius: 10px;
+    font-family: 'DM Sans', sans-serif;
+    font-size: 14px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  /* ── PIN OVERLAY ── */
+  .pin-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.9);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 100;
+    padding: 24px;
+  }
+  .pin-overlay.hidden { display: none; }
+  .pin-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 32px;
+    margin-bottom: 8px;
+  }
+  .pin-sub {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 28px;
+  }
+  .pin-input {
+    width: 180px;
+    padding: 16px;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--white);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 24px;
+    text-align: center;
+    letter-spacing: 6px;
+    outline: none;
+    margin-bottom: 16px;
+    -webkit-appearance: none;
+  }
+  .pin-input:focus { border-color: var(--teal); }
+  .pin-error {
+    font-size: 13px;
+    color: #F09595;
+    margin-bottom: 12px;
+    min-height: 18px;
+  }
+  .btn-pin {
+    width: 180px;
+    padding: 14px;
+    background: var(--teal);
+    color: var(--white);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 20px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    margin-bottom: 12px;
+  }
+  .btn-pin-cancel {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 13px;
+    cursor: pointer;
+    padding: 8px;
+  }
+
+  /* ── CONFIRM OVERLAY ── */
+  .confirm-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.92);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 24px;
+  }
+  .confirm-overlay.hidden { display: none; }
+  .confirm-box {
+    background: #1a1a1a;
+    border: 1px solid rgba(240,149,149,0.3);
+    border-radius: 16px;
+    padding: 28px;
+    max-width: 320px;
+    width: 100%;
+    text-align: center;
+  }
+  .confirm-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+  .confirm-text {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 24px;
+    line-height: 1.5;
+  }
+  .confirm-btns {
+    display: flex;
+    gap: 10px;
+  }
+  .btn-confirm-yes {
+    flex: 1;
+    padding: 13px;
+    background: rgba(240,149,149,0.15);
+    border: 1px solid rgba(240,149,149,0.3);
+    border-radius: 8px;
+    color: #F09595;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .btn-confirm-no {
+    flex: 1;
+    padding: 13px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .admin-back {
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+    margin-top: 24px;
+    text-align: center;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+</style>
+</head>
+<body>
+
+<!-- ══ SCREEN 1: WELCOME ══ -->
+<div class="screen active" id="screen-welcome">
+  <div class="topbar">
+    <div class="logo-text" id="logo-tap">21<span>CAPTAINS</span></div>
+    <div style="font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">Open Day 2026</div>
+  </div>
+  <div class="hero">
+    <div class="event-tag">Exclusive Giveaway — Members Only</div>
+    <div class="hero-headline">WIN THE<br><span class="pink">PINK.</span></div>
+    <div class="hero-sub">Enter your details for a chance to win the world-first Salt Lake Pink Air Refiner. One winner drawn today.</div>
+    <div class="product-badge">
+      <div class="product-badge-label">Prize</div>
+      <div class="product-badge-name">Salt Lake Pink</div>
+      <div class="product-badge-desc">21Captains Air Refiner — Exclusive Colourway</div>
+      <div class="product-dot"></div>
+    </div>
+    <button class="btn-primary" onclick="showScreen('screen-form')">Enter the Draw</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN 2: FORM ══ -->
+<div class="screen" id="screen-form">
+  <div class="topbar">
+    <div class="logo-text">21<span>CAPTAINS</span></div>
+    <div style="font-size:11px;color:var(--muted);letter-spacing:1px;text-transform:uppercase;">Open Day 2026</div>
+  </div>
+  <div class="form-wrap">
+    <div class="form-title">Your<br>Details</div>
+    <div class="form-sub">One entry per person. A unique ticket number will be generated for you to place in the draw barrel.</div>
+
+    <div class="error-msg" id="error-msg">An entry with this email already exists.</div>
+
+    <div class="field">
+      <label for="field-name">First Name</label>
+      <input type="text" id="field-name" placeholder="Your first name" autocomplete="given-name">
+    </div>
+    <div class="field">
+      <label for="field-email">Email Address</label>
+      <input type="email" id="field-email" placeholder="your@email.com" autocomplete="email">
+    </div>
+    <div class="field">
+      <label for="field-phone">Mobile Number</label>
+      <input type="tel" id="field-phone" placeholder="04xx xxx xxx" autocomplete="tel">
+    </div>
+    <div class="terms">By entering you agree to receive occasional updates from 21Captains. You can unsubscribe at any time. We never share your data.</div>
+
+    <button class="btn-primary" onclick="submitEntry()">Get My Ticket Number</button>
+    <button class="btn-ghost" onclick="showScreen('screen-welcome')">Back</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN 3: TICKET ══ -->
+<div class="screen" id="screen-ticket">
+  <div class="topbar">
+    <div class="logo-text">21<span>CAPTAINS</span></div>
+    <div style="font-size:11px;color:var(--teal-light);letter-spacing:1px;text-transform:uppercase;">You're In</div>
+  </div>
+  <div class="ticket-wrap">
+    <div class="ticket-label">Your Ticket Number</div>
+    <div class="ticket-card">
+      <div class="ticket-name" id="ticket-display-name"></div>
+      <div class="ticket-number" id="ticket-display-number">—</div>
+      <div class="ticket-divider"></div>
+      <div class="ticket-event">Salt Lake Pink Giveaway · 23 May 2026</div>
+    </div>
+
+    <div class="instruction-box">
+      <div class="instruction-step">
+        <div class="step-num">1</div>
+        <div class="step-text"><strong>Remember your number</strong> — this screen shows your unique entry.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-num">2</div>
+        <div class="step-text"><strong>Grab a blank ticket</strong> from the ticket station and write your number on it.</div>
+      </div>
+      <div class="instruction-step">
+        <div class="step-num">3</div>
+        <div class="step-text"><strong>Drop it in the barrel.</strong> Draw happens at the end of the day. Good luck!</div>
+      </div>
+    </div>
+
+    <button class="btn-primary" onclick="showScreen('screen-welcome')" style="background:rgba(255,255,255,0.08);border:1px solid var(--border);">Done</button>
+  </div>
+</div>
+
+<!-- ══ SCREEN 4: ADMIN ══ -->
+<div class="screen" id="screen-admin">
+  <div class="topbar">
+    <div class="logo-text">21<span>CAPTAINS</span></div>
+    <div style="font-size:11px;color:var(--pink);letter-spacing:1px;text-transform:uppercase;">Admin</div>
+  </div>
+  <div class="admin-wrap">
+    <div class="admin-title">Giveaway Entries</div>
+    <div class="admin-sub" id="admin-sub">Salt Lake Pink — Open Day 23 May 2026</div>
+
+    <div class="stat-row">
+      <div class="stat-card">
+        <div class="stat-label">Total Entries</div>
+        <div class="stat-value" id="stat-total">0</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Last Ticket</div>
+        <div class="stat-value" id="stat-last">—</div>
+      </div>
+    </div>
+
+    <div class="admin-table-wrap">
+      <table class="admin-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Mobile</th>
+            <th>Time</th>
+          </tr>
+        </thead>
+        <tbody id="admin-tbody">
+          <tr><td colspan="4" class="empty-state">No entries yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="admin-actions">
+      <button class="btn-export" onclick="exportCSV()">Export CSV</button>
+      <button class="btn-danger" onclick="showConfirm()">Clear All Entries</button>
+    </div>
+
+    <div class="admin-back" onclick="showScreen('screen-welcome')">Back to giveaway</div>
+  </div>
+</div>
+
+<!-- ══ PIN OVERLAY ══ -->
+<div class="pin-overlay hidden" id="pin-overlay">
+  <div class="pin-title">Admin Access</div>
+  <div class="pin-sub">Enter PIN to continue</div>
+  <input class="pin-input" type="password" inputmode="numeric" maxlength="4" id="pin-input" placeholder="••••">
+  <div class="pin-error" id="pin-error"></div>
+  <button class="btn-pin" onclick="checkPin()">Unlock</button>
+  <button class="btn-pin-cancel" onclick="hidePinOverlay()">Cancel</button>
+</div>
+
+<!-- ══ CONFIRM OVERLAY ══ -->
+<div class="confirm-overlay hidden" id="confirm-overlay">
+  <div class="confirm-box">
+    <div class="confirm-title">Clear All?</div>
+    <div class="confirm-text">This will permanently delete all giveaway entries and cannot be undone.</div>
+    <div class="confirm-btns">
+      <button class="btn-confirm-yes" onclick="clearAllEntries()">Yes, Clear</button>
+      <button class="btn-confirm-no" onclick="hideConfirm()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const ADMIN_PIN = '2100';
+  const STORAGE_KEY = '21c_giveaway_entries';
+  const COUNTER_KEY = '21c_ticket_counter';
+
+  let logoTapCount = 0;
+  let logoTapTimer = null;
+
+  function getEntries() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    } catch { return []; }
+  }
+
+  function saveEntries(entries) {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(entries));
+  }
+
+  function getNextTicket() {
+    const current = parseInt(localStorage.getItem(COUNTER_KEY) || '0', 10);
+    const next = current + 1;
+    localStorage.setItem(COUNTER_KEY, String(next));
+    return next;
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo(0, 0);
+    if (id === 'screen-admin') renderAdmin();
+    if (id === 'screen-form') {
+      document.getElementById('error-msg').classList.remove('show');
+    }
+  }
+
+  function submitEntry() {
+    const name = document.getElementById('field-name').value.trim();
+    const email = document.getElementById('field-email').value.trim().toLowerCase();
+    const phone = document.getElementById('field-phone').value.trim();
+    const errEl = document.getElementById('error-msg');
+
+    errEl.classList.remove('show');
+
+    if (!name) {
+      errEl.textContent = 'Please enter your first name.';
+      errEl.classList.add('show');
+      return;
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      errEl.textContent = 'Please enter a valid email address.';
+      errEl.classList.add('show');
+      return;
+    }
+
+    const entries = getEntries();
+    const duplicate = entries.find(e => e.email === email);
+    if (duplicate) {
+      errEl.textContent = 'This email has already been entered. Your ticket number is #' + String(duplicate.ticket).padStart(3, '0') + '.';
+      errEl.classList.add('show');
+      return;
+    }
+
+    const ticket = getNextTicket();
+    const entry = {
+      ticket,
+      name,
+      email,
+      phone: phone || '',
+      time: new Date().toLocaleString('en-AU', { timeZone: 'Australia/Brisbane', hour12: true })
+    };
+    entries.push(entry);
+    saveEntries(entries);
+
+    document.getElementById('ticket-display-name').textContent = name;
+    document.getElementById('ticket-display-number').textContent = String(ticket).padStart(3, '0');
+
+    document.getElementById('field-name').value = '';
+    document.getElementById('field-email').value = '';
+    document.getElementById('field-phone').value = '';
+
+    showScreen('screen-ticket');
+  }
+
+  function renderAdmin() {
+    const entries = getEntries();
+    const tbody = document.getElementById('admin-tbody');
+    document.getElementById('stat-total').textContent = entries.length;
+    document.getElementById('stat-last').textContent = entries.length
+      ? '#' + String(entries[entries.length - 1].ticket).padStart(3, '0')
+      : '—';
+
+    if (entries.length === 0) {
+      tbody.innerHTML = '<tr><td colspan="4" class="empty-state">No entries yet.</td></tr>';
+      return;
+    }
+
+    tbody.innerHTML = [...entries].reverse().map(e => `
+      <tr>
+        <td><span class="ticket-pill">#${String(e.ticket).padStart(3,'0')}</span></td>
+        <td>${escHtml(e.name)}</td>
+        <td style="font-size:12px;color:var(--muted)">${escHtml(e.email)}</td>
+        <td style="font-size:12px;color:var(--muted)">${escHtml(e.phone || '—')}</td>
+        <td style="font-size:11px;color:var(--muted)">${escHtml(e.time)}</td>
+      </tr>
+    `).join('');
+  }
+
+  function escHtml(s) {
+    return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  function exportCSV() {
+    const entries = getEntries();
+    if (entries.length === 0) { alert('No entries to export.'); return; }
+    const header = 'Ticket,First Name,Email,Mobile,Time\n';
+    const rows = entries.map(e =>
+      `${String(e.ticket).padStart(3,'0')},${e.name},${e.email},${e.phone || ''},${e.time}`
+    ).join('\n');
+    const blob = new Blob([header + rows], { type: 'text/csv' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = '21captains-giveaway-entries.csv';
+    a.click();
+    URL.revokeObjectURL(url);
+  }
+
+  function showConfirm() {
+    document.getElementById('confirm-overlay').classList.remove('hidden');
+  }
+  function hideConfirm() {
+    document.getElementById('confirm-overlay').classList.add('hidden');
+  }
+  function clearAllEntries() {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(COUNTER_KEY);
+    hideConfirm();
+    renderAdmin();
+  }
+
+  function showPinOverlay() {
+    document.getElementById('pin-input').value = '';
+    document.getElementById('pin-error').textContent = '';
+    document.getElementById('pin-overlay').classList.remove('hidden');
+    setTimeout(() => document.getElementById('pin-input').focus(), 100);
+  }
+  function hidePinOverlay() {
+    document.getElementById('pin-overlay').classList.add('hidden');
+    logoTapCount = 0;
+  }
+  function checkPin() {
+    const entered = document.getElementById('pin-input').value;
+    if (entered === ADMIN_PIN) {
+      hidePinOverlay();
+      showScreen('screen-admin');
+    } else {
+      document.getElementById('pin-error').textContent = 'Incorrect PIN.';
+      document.getElementById('pin-input').value = '';
+    }
+  }
+
+  document.getElementById('pin-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') checkPin();
+  });
+
+  document.getElementById('logo-tap').addEventListener('click', () => {
+    logoTapCount++;
+    clearTimeout(logoTapTimer);
+    if (logoTapCount >= 5) {
+      logoTapCount = 0;
+      showPinOverlay();
+    } else {
+      logoTapTimer = setTimeout(() => { logoTapCount = 0; }, 2000);
+    }
+  });
+</script>
+</body>
+</html>
